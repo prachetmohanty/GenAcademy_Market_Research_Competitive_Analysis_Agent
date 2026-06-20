@@ -24,7 +24,26 @@ def _bool(env_key: str, default: bool = False) -> bool:
 
 @dataclass(frozen=True)
 class Settings:
-    # --- LLM (Nebius Token Factory, OpenAI-compatible) ---
+    # --- LLM provider switch ---
+    # "groq" (default) or "nebius". Both are OpenAI-compatible APIs, so
+    # tools/llm_client.py just points the same ChatOpenAI client at whichever
+    # one is selected -- nothing else in the codebase needs to know which
+    # provider is active.
+    #
+    # Why this is a switch instead of a hard swap: the bootcamp brief
+    # requires at least one model call through Nebius Token Factory for
+    # cohort comparison. Keep LLM_PROVIDER=groq for day-to-day fast/cheap
+    # iteration, flip to LLM_PROVIDER=nebius (no code changes needed) before
+    # you submit if you need that requirement satisfied.
+    llm_provider: str = field(default_factory=lambda: os.getenv("LLM_PROVIDER", "groq").strip().lower())
+
+    # --- Groq (OpenAI-compatible) ---
+    groq_api_key: str = field(default_factory=lambda: os.getenv("GROQ_API_KEY", ""))
+    groq_base_url: str = field(default_factory=lambda: os.getenv("GROQ_BASE_URL", "https://api.groq.com/openai/v1"))
+    groq_model: str = field(default_factory=lambda: os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile"))
+    groq_fast_model: str = field(default_factory=lambda: os.getenv("GROQ_FAST_MODEL", "llama-3.3-70b-versatile"))
+
+    # --- Nebius Token Factory (OpenAI-compatible) ---
     nebius_api_key: str = field(default_factory=lambda: os.getenv("NEBIUS_API_KEY", ""))
     nebius_base_url: str = field(
         default_factory=lambda: os.getenv("NEBIUS_BASE_URL", "https://api.tokenfactory.nebius.com/v1/")
@@ -56,5 +75,13 @@ class Settings:
 settings = Settings()
 
 
+def active_llm_api_key() -> str:
+    return settings.groq_api_key if settings.llm_provider == "groq" else settings.nebius_api_key
+
+
+def active_llm_key_env_var() -> str:
+    return "GROQ_API_KEY" if settings.llm_provider == "groq" else "NEBIUS_API_KEY"
+
+
 def llm_is_configured() -> bool:
-    return bool(settings.nebius_api_key)
+    return bool(active_llm_api_key())

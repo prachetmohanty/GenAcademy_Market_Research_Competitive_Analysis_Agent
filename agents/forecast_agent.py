@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from agents.formatting import format_news
 from agents.state import AgentState
+from config import active_llm_key_env_var
 from tools.llm_client import chat_safe
 
 FORECAST_PROMPT = """You are an equity research analyst writing a short forecast commentary for
@@ -66,5 +67,5 @@ def generate_forecast_commentary_node(state: AgentState) -> dict:
         fallback=fallback,
     )
     if not ok:
-        warnings.append("Forecast narrative used a fallback template -- LLM call failed (check NEBIUS_API_KEY).")
+        warnings.append(f"Forecast narrative used a fallback template -- LLM call failed (check {active_llm_key_env_var()}).")
     return {"forecast_commentary": commentary, "warnings": warnings}

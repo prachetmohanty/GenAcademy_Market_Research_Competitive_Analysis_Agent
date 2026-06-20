@@ -8,6 +8,7 @@ from __future__ import annotations
 import streamlit as st
 
 from agents.graph import run_pipeline
+from config import active_llm_key_env_var
 from ui.charts import comparison_bar_chart, price_and_forecast_chart
 from ui.report_export import markdown_to_pdf_bytes
 from ui.sidebar import render_sidebar
@@ -153,7 +154,7 @@ with tabs[2]:
         for s in swot.get("threats", []):
             st.markdown(f"- {s}")
     if not any(swot.values()):
-        st.info("SWOT not generated -- check that NEBIUS_API_KEY is set in your .env file.")
+        st.info(f"SWOT not generated -- check that {active_llm_key_env_var()} is set in your .env file.")
 
 # ---------------- Pros & Cons ----------------
 with tabs[3]:
@@ -168,7 +169,7 @@ with tabs[3]:
         for p in pc.get("cons", []):
             st.markdown(f"- {p}")
     if not pc.get("pros") and not pc.get("cons"):
-        st.info("Pros/cons not generated -- check that NEBIUS_API_KEY is set in your .env file.")
+        st.info(f"Pros/cons not generated -- check that {active_llm_key_env_var()} is set in your .env file.")
 
 # ---------------- News & Sentiment ----------------
 with tabs[4]:

@@ -31,11 +31,11 @@ Built for **Project 3A (Market Research Agent — Competitor Analysis), Track 2
 | **Agent goal** | Take a company name/ticker and produce a structured competitive analysis briefing (fundamentals, peer comparison, SWOT, pros/cons, news sentiment, trend forecast). |
 | **Where used** | Streamlit web app (local or self-hosted). |
 | **Steps, in order** | 1) Resolve company → ticker/sector/industry. 2) Fetch fundamentals. 3) Discover same-industry competitors. 4) Fetch competitor fundamentals. 5) Fetch price history. 6) Compute statistical trend forecast. 7) Fetch recent news. 8) Score sentiment. 9) Generate SWOT (LLM). 10) Generate pros/cons (LLM). 11) Write forecast commentary (LLM). 12) Write executive summary (LLM). 13) Compile final report. |
-| **Tools (read vs write)** | yfinance fundamentals **(read)**, yfinance price history **(read)**, Google News RSS **(read)**, local universe CSV lookup **(read)**, Nebius LLM calls for SWOT/pros-cons/sentiment-nuance/commentary/summary **(read/generate, no external side effects)**, PDF/Markdown file export **(write — gated behind an explicit user button click)**. Optional: Zerodha Kite Connect live quotes **(read, disabled by default)**. |
+| **Tools (read vs write)** | yfinance fundamentals **(read)**, yfinance price history **(read)**, Google News RSS **(read)**, local universe CSV lookup **(read)**, LLM calls (Groq or Nebius) for SWOT/pros-cons/sentiment-nuance/commentary/summary **(read/generate, no external side effects)**, PDF/Markdown file export **(write — gated behind an explicit user button click)**. Optional: Zerodha Kite Connect live quotes **(read, disabled by default)**. |
 | **Memory** | Session-only (Streamlit `session_state` holds the last run's result so tab switches don't re-run the pipeline). No cross-session persistence and no use of past runs to influence future ones — each run is independent and stateless by design, since competitive research shouldn't be biased by a stale prior result. |
 | **Never does** | Never trades, never sends/posts/emails anything, never auto-saves files to disk, never modifies any external system, never presents the forecast as investment advice. |
 | **Human-in-the-loop** | Every section renders for review before any output leaves the app. The only "write" action (exporting the briefing as Markdown/PDF) requires an explicit button click — there is no autonomous send/save anywhere in the pipeline. |
-| **On failure** | Every external-call node (data, news, LLM) catches its own exceptions, retries transient failures up to 3x, and on persistent failure records a warning/error into shared state and continues with partial data rather than aborting the run. The user sees exactly which sections degraded and why (e.g. "NEBIUS_API_KEY not set"). |
+| **On failure** | Every external-call node (data, news, LLM) catches its own exceptions, retries transient failures up to 3x, and on persistent failure records a warning/error into shared state and continues with partial data rather than aborting the run. The user sees exactly which sections degraded and why (e.g. "GROQ_API_KEY not set"). |
 | **Success measure** | A user can pull up an NSE company they care about, see fundamentals + 2-4 peers + a SWOT + sentiment-scored news in under 2 minutes, with every section either populated or clearly marked as unavailable (never silently wrong). |
 
 ## 3. Architecture
@@ -94,11 +94,13 @@ cd market_research_agent
 python -m venv .venv && source .venv/bin/activate   # or your preferred env tool
 pip install -r requirements.txt
 cp .env.example .env
-# edit .env: add NEBIUS_API_KEY at minimum (https://tokenfactory.nebius.com)
+# edit .env: add GROQ_API_KEY at minimum (https://console.groq.com/keys)
+# (or set LLM_PROVIDER=nebius and add NEBIUS_API_KEY instead -- see section 5)
 streamlit run app.py
 ```
 
-Without `NEBIUS_API_KEY` set, the app still runs — fundamentals, peer
+Without an LLM key set for the active provider, the app still runs —
+fundamentals, peer
 comparison, news, and the statistical forecast all work with zero LLM calls.
 SWOT, pros/cons, sentiment nuance (falls back to VADER), forecast narrative,
 and the executive summary will show a clear "LLM call failed" notice instead
@@ -108,7 +110,7 @@ of crashing.
 
 | Need | Source | Why |
 |---|---|---|
-| LLM (SWOT, sentiment, summaries, forecast narrative) | **Nebius Token Factory** (OpenAI-compatible API) | Required by the assignment for at least one model call. |
+| LLM (SWOT, sentiment, summaries, forecast narrative) | **Groq** by default (OpenAI-compatible, fast/cheap) — switch to **Nebius Token Factory** via `LLM_PROVIDER=nebius` in `.env` | You have Groq keys already. Nebius is kept as a one-line switch since the assignment requires at least one model call through it for cohort comparison — flip the env var before you submit if that requirement applies to your final grading run. |
 | Fundamentals, ratios, price history | **yfinance** (free, no login) | You chose free public APIs over Screener.in login or paid Zerodha data. |
 | News | **Google News RSS** (free, no key) | You chose free RSS over a paid NewsAPI key. An optional NewsAPI fallback path exists in `tools/news_fetch.py`, off by default. |
 

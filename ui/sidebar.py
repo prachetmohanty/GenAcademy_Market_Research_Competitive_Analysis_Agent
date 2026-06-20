@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import streamlit as st
 
-from config import llm_is_configured
+from config import active_llm_key_env_var, llm_is_configured, settings
 from tools import universe
 
 
@@ -53,16 +53,17 @@ def render_sidebar() -> dict:
     st.sidebar.divider()
     if not llm_is_configured():
         st.sidebar.warning(
-            "⚠️ NEBIUS_API_KEY not set. SWOT, pros/cons, sentiment nuance, and "
-            "report writing need it. Copy .env.example to .env and add your key."
+            f"⚠️ {active_llm_key_env_var()} not set (provider: {settings.llm_provider}). "
+            "SWOT, pros/cons, sentiment nuance, and report writing need it. "
+            "Copy .env.example to .env and add your key."
         )
 
     run_clicked = st.sidebar.button("🚀 Run Analysis", type="primary", width="stretch", disabled=not company_query)
 
     st.sidebar.divider()
     st.sidebar.caption(
-        "Data: Yahoo Finance (fundamentals & price history) · Google News RSS (headlines) · "
-        "Nebius Token Factory (SWOT/sentiment/report LLM calls). Research tooling, not financial advice."
+        f"Data: Yahoo Finance (fundamentals & price history) · Google News RSS (headlines) · "
+        f"{settings.llm_provider.title()} (SWOT/sentiment/report LLM calls). Research tooling, not financial advice."
     )
 
     return {

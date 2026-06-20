@@ -1,11 +1,12 @@
 """
-Thin wrapper around Nebius Token Factory's OpenAI-compatible Chat Completions
-API. All agent "reasoning" calls (SWOT, pros/cons, sentiment, forecast
-commentary, report synthesis) go through here.
+Thin wrapper around an OpenAI-compatible Chat Completions API. Provider is
+switchable via LLM_PROVIDER in .env -- "groq" (default) or "nebius" -- see
+config.py for why both exist. All agent "reasoning" calls (SWOT, pros/cons,
+sentiment, forecast commentary, report synthesis) go through here.
 
 Why a wrapper instead of calling langchain_openai.ChatOpenAI directly in every
 agent?
-  - One place to swap models / base_url / retry policy.
+  - One place to swap provider / model / base_url / retry policy.
   - One place to enforce "return JSON only" parsing with a safe fallback.
   - One place to guarantee LLM failures degrade gracefully instead of
     crashing a LangGraph node (a raised exception inside a node aborts the
@@ -29,20 +30,40 @@ logger = logging.getLogger(__name__)
 
 
 class LLMNotConfigured(RuntimeError):
-    """Raised when NEBIUS_API_KEY is missing. Never retried (it won't fix itself)."""
+    """Raised when the active provider's API key is missing. Never retried (it won't fix itself)."""
 
 
 def _client(model: str | None = None, temperature: float = 0.3) -> ChatOpenAI:
-    if not settings.nebius_api_key:
-        raise LLMNotConfigured(
-            "NEBIUS_API_KEY is not set. Copy .env.example to .env and add your "
-            "Nebius Token Factory API key (https://tokenfactory.nebius.com)."
+    provider = settings.llm_provider
+
+    if provider == "groq":
+        if not settings.groq_api_key:
+            raise LLMNotConfigured(
+                "GROQ_API_KEY is not set. Copy .env.example to .env and add your "
+                "Groq API key (https://console.groq.com/keys)."
+            )
+        return ChatOpenAI(
+            base_url=settings.groq_base_url,
+            api_key=settings.groq_api_key,
+            model=model or settings.groq_model,
+            temperature=temperature,
         )
-    return ChatOpenAI(
-        base_url=settings.nebius_base_url,
-        api_key=settings.nebius_api_key,
-        model=model or settings.nebius_model,
-        temperature=temperature,
+
+    if provider == "nebius":
+        if not settings.nebius_api_key:
+            raise LLMNotConfigured(
+                "NEBIUS_API_KEY is not set. Copy .env.example to .env and add your "
+                "Nebius Token Factory API key (https://tokenfactory.nebius.com)."
+            )
+        return ChatOpenAI(
+            base_url=settings.nebius_base_url,
+            api_key=settings.nebius_api_key,
+            model=model or settings.nebius_model,
+            temperature=temperature,
+        )
+
+    raise LLMNotConfigured(
+        f"Unknown LLM_PROVIDER '{provider}' in .env -- expected 'groq' or 'nebius'."
     )
 
 

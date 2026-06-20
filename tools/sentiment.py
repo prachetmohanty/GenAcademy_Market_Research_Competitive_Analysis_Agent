@@ -4,7 +4,7 @@ Sentiment scoring for news headlines.
 Two layers:
   1. VADER (vaderSentiment) -- instant, free, no LLM call. Used as a fast
      baseline and as the fallback if the LLM call fails.
-  2. LLM (Nebius) -- classifies each headline as positive/neutral/negative
+  2. LLM (Groq/Nebius, see config.py) -- classifies each headline as positive/neutral/negative
      with a one-line reason, tuned for financial/business news nuance that
      VADER's general-purpose lexicon misses (e.g. "profit falls less than
      expected" reading as negative when it's actually a mild positive).

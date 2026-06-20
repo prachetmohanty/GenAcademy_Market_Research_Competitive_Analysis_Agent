@@ -2,7 +2,8 @@
 Analysis Agent
 --------------
 Job: turn the raw fundamentals/competitor/news data into a SWOT analysis and
-a pros/cons list, via the Nebius LLM. Grounded explicitly in the data pulled
+a pros/cons list, via the configured LLM provider (Groq or Nebius -- see
+config.py). Grounded explicitly in the data pulled
 upstream (not just the model's background knowledge) and asked to flag where
 it's inferring vs citing a concrete figure, to keep this defensible as
 "analysis" rather than fabricated-sounding claims.
@@ -11,6 +12,7 @@ from __future__ import annotations
 
 from agents.formatting import format_competitors, format_fundamentals, format_news
 from agents.state import AgentState
+from config import active_llm_key_env_var
 from tools.llm_client import chat_json
 
 SWOT_PROMPT = """You are an equity research analyst producing a SWOT analysis for {company}
@@ -77,7 +79,7 @@ def generate_swot_node(state: AgentState) -> dict:
     )
     swot = chat_json(prompt, system="You are a careful, data-grounded equity research analyst.")
     if not swot or not all(k in swot for k in ("strengths", "weaknesses", "opportunities", "threats")):
-        errors.append("SWOT generation failed or returned an unexpected format (check NEBIUS_API_KEY / API status).")
+        errors.append(f"SWOT generation failed or returned an unexpected format (check {active_llm_key_env_var()} / API status).")
         swot = swot or {"strengths": [], "weaknesses": [], "opportunities": [], "threats": []}
     return {"swot": swot, "errors": errors}
 
@@ -97,6 +99,6 @@ def generate_pros_cons_node(state: AgentState) -> dict:
     )
     pros_cons = chat_json(prompt, system="You are a careful, data-grounded equity research analyst.")
     if not pros_cons or not all(k in pros_cons for k in ("pros", "cons")):
-        errors.append("Pros/Cons generation failed or returned an unexpected format (check NEBIUS_API_KEY / API status).")
+        errors.append(f"Pros/Cons generation failed or returned an unexpected format (check {active_llm_key_env_var()} / API status).")
         pros_cons = pros_cons or {"pros": [], "cons": []}
     return {"pros_cons": pros_cons, "errors": errors}
