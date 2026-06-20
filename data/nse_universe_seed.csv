@@ -1,0 +1,144 @@
+symbol,name,sector,industry,mcap_bucket
+RELIANCE.NS,Reliance Industries,Energy,Oil & Gas Refining and Marketing,Large
+ONGC.NS,Oil and Natural Gas Corporation,Energy,Oil & Gas Exploration,Large
+IOC.NS,Indian Oil Corporation,Energy,Oil & Gas Refining and Marketing,Large
+BPCL.NS,Bharat Petroleum Corporation,Energy,Oil & Gas Refining and Marketing,Large
+GAIL.NS,GAIL India,Energy,Oil & Gas Distribution,Large
+ADANIGREEN.NS,Adani Green Energy,Energy,Renewable Energy,Large
+NTPC.NS,NTPC,Power & Utilities,Power Generation,Large
+POWERGRID.NS,Power Grid Corporation of India,Power & Utilities,Power Transmission,Large
+TATAPOWER.NS,Tata Power Company,Power & Utilities,Power Generation,Mid
+ADANIPOWER.NS,Adani Power,Power & Utilities,Power Generation,Large
+TCS.NS,Tata Consultancy Services,Information Technology,IT Services & Consulting,Large
+INFY.NS,Infosys,Information Technology,IT Services & Consulting,Large
+WIPRO.NS,Wipro,Information Technology,IT Services & Consulting,Large
+HCLTECH.NS,HCL Technologies,Information Technology,IT Services & Consulting,Large
+TECHM.NS,Tech Mahindra,Information Technology,IT Services & Consulting,Large
+LTIM.NS,LTIMindtree,Information Technology,IT Services & Consulting,Large
+PERSISTENT.NS,Persistent Systems,Information Technology,IT Services & Consulting,Mid
+COFORGE.NS,Coforge,Information Technology,IT Services & Consulting,Mid
+MPHASIS.NS,Mphasis,Information Technology,IT Services & Consulting,Mid
+HDFCBANK.NS,HDFC Bank,Financials,Private Sector Bank,Large
+ICICIBANK.NS,ICICI Bank,Financials,Private Sector Bank,Large
+KOTAKBANK.NS,Kotak Mahindra Bank,Financials,Private Sector Bank,Large
+AXISBANK.NS,Axis Bank,Financials,Private Sector Bank,Large
+INDUSINDBK.NS,IndusInd Bank,Financials,Private Sector Bank,Mid
+IDFCFIRSTB.NS,IDFC First Bank,Financials,Private Sector Bank,Mid
+SBIN.NS,State Bank of India,Financials,PSU Bank,Large
+BANKBARODA.NS,Bank of Baroda,Financials,PSU Bank,Mid
+PNB.NS,Punjab National Bank,Financials,PSU Bank,Mid
+CANBK.NS,Canara Bank,Financials,PSU Bank,Mid
+BAJFINANCE.NS,Bajaj Finance,Financials,NBFC,Large
+BAJAJFINSV.NS,Bajaj Finserv,Financials,NBFC,Large
+SHRIRAMFIN.NS,Shriram Finance,Financials,NBFC,Mid
+CHOLAFIN.NS,Cholamandalam Investment & Finance,Financials,NBFC,Mid
+SBILIFE.NS,SBI Life Insurance,Financials,Life Insurance,Large
+HDFCLIFE.NS,HDFC Life Insurance,Financials,Life Insurance,Large
+ICICIPRULI.NS,ICICI Prudential Life Insurance,Financials,Life Insurance,Mid
+ICICIGI.NS,ICICI Lombard General Insurance,Financials,General Insurance,Mid
+HDFCAMC.NS,HDFC Asset Management Company,Financials,Asset Management,Mid
+SUNPHARMA.NS,Sun Pharmaceutical Industries,Healthcare,Pharmaceuticals,Large
+DRREDDY.NS,Dr. Reddy's Laboratories,Healthcare,Pharmaceuticals,Large
+CIPLA.NS,Cipla,Healthcare,Pharmaceuticals,Large
+DIVISLAB.NS,Divi's Laboratories,Healthcare,Pharmaceuticals,Large
+LUPIN.NS,Lupin,Healthcare,Pharmaceuticals,Mid
+AUROPHARMA.NS,Aurobindo Pharma,Healthcare,Pharmaceuticals,Mid
+ZYDUSLIFE.NS,Zydus Lifesciences,Healthcare,Pharmaceuticals,Mid
+TORNTPHARM.NS,Torrent Pharmaceuticals,Healthcare,Pharmaceuticals,Mid
+APOLLOHOSP.NS,Apollo Hospitals Enterprise,Healthcare,Hospitals & Healthcare Services,Large
+MAXHEALTH.NS,Max Healthcare Institute,Healthcare,Hospitals & Healthcare Services,Mid
+FORTIS.NS,Fortis Healthcare,Healthcare,Hospitals & Healthcare Services,Mid
+HINDUNILVR.NS,Hindustan Unilever,FMCG,Personal & Household Products,Large
+ITC.NS,ITC,FMCG,Diversified FMCG & Tobacco,Large
+NESTLEIND.NS,Nestle India,FMCG,Packaged Foods,Large
+BRITANNIA.NS,Britannia Industries,FMCG,Packaged Foods,Large
+DABUR.NS,Dabur India,FMCG,Personal & Household Products,Mid
+MARICO.NS,Marico,FMCG,Personal & Household Products,Mid
+GODREJCP.NS,Godrej Consumer Products,FMCG,Personal & Household Products,Mid
+COLPAL.NS,Colgate-Palmolive India,FMCG,Personal & Household Products,Mid
+TATACONSUM.NS,Tata Consumer Products,FMCG,Packaged Foods & Beverages,Mid
+VBL.NS,Varun Beverages,FMCG,Beverages,Large
+UNITDSPR.NS,United Spirits,FMCG,Beverages,Mid
+MARUTI.NS,Maruti Suzuki India,Automobile,Passenger Vehicles,Large
+TATAMOTORS.NS,Tata Motors,Automobile,Passenger & Commercial Vehicles,Large
+M&M.NS,Mahindra & Mahindra,Automobile,Passenger & Commercial Vehicles,Large
+BAJAJ-AUTO.NS,Bajaj Auto,Automobile,Two & Three Wheelers,Large
+HEROMOTOCO.NS,Hero MotoCorp,Automobile,Two Wheelers,Large
+EICHERMOT.NS,Eicher Motors,Automobile,Two & Commercial Wheelers,Large
+TVSMOTOR.NS,TVS Motor Company,Automobile,Two & Three Wheelers,Mid
+ASHOKLEY.NS,Ashok Leyland,Automobile,Commercial Vehicles,Mid
+BOSCHLTD.NS,Bosch,Automobile,Auto Ancillary,Mid
+MOTHERSON.NS,Samvardhana Motherson International,Automobile,Auto Ancillary,Mid
+BHARTIARTL.NS,Bharti Airtel,Telecom,Telecom Services,Large
+IDEA.NS,Vodafone Idea,Telecom,Telecom Services,Mid
+INDUSTOWER.NS,Indus Towers,Telecom,Telecom Infrastructure,Mid
+TATASTEEL.NS,Tata Steel,Metals & Mining,Steel,Large
+JSWSTEEL.NS,JSW Steel,Metals & Mining,Steel,Large
+HINDALCO.NS,Hindalco Industries,Metals & Mining,Aluminium,Large
+VEDL.NS,Vedanta,Metals & Mining,Diversified Metals & Mining,Large
+SAIL.NS,Steel Authority of India,Metals & Mining,Steel,Mid
+NMDC.NS,NMDC,Metals & Mining,Iron Ore Mining,Mid
+JINDALSTEL.NS,Jindal Steel & Power,Metals & Mining,Steel,Mid
+ULTRACEMCO.NS,UltraTech Cement,Cement,Cement,Large
+SHREECEM.NS,Shree Cement,Cement,Cement,Large
+AMBUJACEM.NS,Ambuja Cements,Cement,Cement,Mid
+ACC.NS,ACC,Cement,Cement,Mid
+LT.NS,Larsen & Toubro,Capital Goods,Engineering & Construction,Large
+SIEMENS.NS,Siemens India,Capital Goods,Electrical Equipment,Large
+ABB.NS,ABB India,Capital Goods,Electrical Equipment,Large
+BHEL.NS,Bharat Heavy Electricals,Capital Goods,Heavy Electrical Equipment,Mid
+CUMMINSIND.NS,Cummins India,Capital Goods,Industrial Machinery,Mid
+HAL.NS,Hindustan Aeronautics,Capital Goods,Aerospace & Defence,Large
+BEL.NS,Bharat Electronics,Capital Goods,Aerospace & Defence,Large
+DLF.NS,DLF,Realty,Real Estate Development,Large
+GODREJPROP.NS,Godrej Properties,Realty,Real Estate Development,Mid
+OBEROIRLTY.NS,Oberoi Realty,Realty,Real Estate Development,Mid
+PRESTIGE.NS,Prestige Estates Projects,Realty,Real Estate Development,Mid
+UPL.NS,UPL,Chemicals,Agrochemicals,Mid
+PIDILITIND.NS,Pidilite Industries,Chemicals,Specialty Chemicals,Large
+SRF.NS,SRF,Chemicals,Specialty Chemicals,Mid
+AARTIIND.NS,Aarti Industries,Chemicals,Specialty Chemicals,Small
+DEEPAKNTR.NS,Deepak Nitrite,Chemicals,Specialty Chemicals,Mid
+COROMANDEL.NS,Coromandel International,Chemicals,Fertilizers,Mid
+TITAN.NS,Titan Company,Consumer Discretionary,Jewellery & Watches,Large
+TRENT.NS,Trent,Consumer Discretionary,Apparel Retail,Large
+DMART.NS,Avenue Supermarts (DMart),Consumer Discretionary,Grocery Retail,Large
+ABFRL.NS,Aditya Birla Fashion and Retail,Consumer Discretionary,Apparel Retail,Mid
+VOLTAS.NS,Voltas,Consumer Discretionary,Consumer Durables,Mid
+HAVELLS.NS,Havells India,Consumer Discretionary,Consumer Electricals,Large
+WHIRLPOOL.NS,Whirlpool of India,Consumer Discretionary,Consumer Durables,Small
+ASIANPAINT.NS,Asian Paints,Consumer Discretionary,Paints,Large
+BERGEPAINT.NS,Berger Paints India,Consumer Discretionary,Paints,Mid
+ZOMATO.NS,Eternal (Zomato),Consumer Discretionary,Online Food Delivery & Quick Commerce,Large
+NYKAA.NS,FSN E-Commerce (Nykaa),Consumer Discretionary,E-commerce,Mid
+PAYTM.NS,One97 Communications (Paytm),Financials,Fintech & Digital Payments,Mid
+POLICYBZR.NS,PB Fintech (Policybazaar),Financials,Insurance & Fintech Marketplace,Mid
+IRCTC.NS,Indian Railway Catering & Tourism Corp,Consumer Discretionary,Travel & Tourism Services,Mid
+INDIGO.NS,InterGlobe Aviation (IndiGo),Industrials,Airlines,Large
+ZEEL.NS,Zee Entertainment Enterprises,Media & Entertainment,Broadcasting,Small
+SUNTV.NS,Sun TV Network,Media & Entertainment,Broadcasting,Mid
+PVRINOX.NS,PVR INOX,Media & Entertainment,Movie Exhibition,Small
+ADANIPORTS.NS,Adani Ports and SEZ,Industrials,Marine Port & Logistics,Large
+CONCOR.NS,Container Corporation of India,Industrials,Logistics,Mid
+GMRAIRPORT.NS,GMR Airports,Industrials,Airport Services,Mid
+GRASIM.NS,Grasim Industries,Diversified,Diversified Conglomerate,Large
+ADANIENT.NS,Adani Enterprises,Diversified,Diversified Conglomerate,Large
+TATACHEM.NS,Tata Chemicals,Chemicals,Diversified Chemicals,Mid
+TATACOMM.NS,Tata Communications,Telecom,Telecom Services,Mid
+LICI.NS,Life Insurance Corporation of India,Financials,Life Insurance,Large
+JIOFIN.NS,Jio Financial Services,Financials,NBFC,Large
+INDHOTEL.NS,Indian Hotels Company,Consumer Discretionary,Hotels & Resorts,Mid
+LODHA.NS,Macrotech Developers (Lodha),Realty,Real Estate Development,Large
+PIIND.NS,PI Industries,Chemicals,Agrochemicals,Mid
+ESCORTS.NS,Escorts Kubota,Industrials,Farm Equipment,Mid
+ABCAPITAL.NS,Aditya Birla Capital,Financials,Diversified Financial Services,Mid
+MUTHOOTFIN.NS,Muthoot Finance,Financials,Gold Loan NBFC,Mid
+LTTS.NS,L&T Technology Services,Information Technology,Engineering R&D Services,Mid
+KPITTECH.NS,KPIT Technologies,Information Technology,Engineering R&D Services,Mid
+HONAUT.NS,Honeywell Automation India,Capital Goods,Industrial Automation,Small
+3MINDIA.NS,3M India,Diversified,Diversified Industrials,Small
+PAGEIND.NS,Page Industries,Consumer Discretionary,Apparel,Mid
+RAYMOND.NS,Raymond,Consumer Discretionary,Apparel & Textiles,Small
+JUBLFOOD.NS,Jubilant FoodWorks,Consumer Discretionary,Restaurants (QSR),Mid
+DEVYANI.NS,Devyani International,Consumer Discretionary,Restaurants (QSR),Small
+WESTLIFE.NS,Westlife Foodworld,Consumer Discretionary,Restaurants (QSR),Small
